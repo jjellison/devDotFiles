@@ -1,30 +1,35 @@
 return {
-'mrjones2014/smart-splits.nvim',
+    'mrjones2014/smart-splits.nvim',
+    tag = 'v2.1.1-final', -- last v2 release; v3 is a breaking rewrite
     lazy = false,
+    init = function()
+        vim.opt.splitbelow = true
+        vim.opt.splitright = true
+    end,
     opts = {
         at_edge = 'stop',
-        multiplexer_integration = 'wezterm'
+        multiplexer_integration = 'wezterm',
+        cursor_follows_swapped_bufs = true,
     },
-    keys = function()
-        -- recommended mappings
-        -- resizing splits
-        -- these keymaps will also accept a range,
-        -- for example `10<A-h>` will `resize_left` by `(10 * config.default_amount)`
-        vim.keymap.set('n', '<A-h>', require('smart-splits').resize_left)
-        vim.keymap.set('n', '<A-j>', require('smart-splits').resize_down)
-        vim.keymap.set('n', '<A-k>', require('smart-splits').resize_up)
-        vim.keymap.set('n', '<A-l>', require('smart-splits').resize_right)
-        -- moving between splits
-        vim.keymap.set('n', '<C-h>', require('smart-splits').move_cursor_left)
-        vim.keymap.set('n', '<C-j>', require('smart-splits').move_cursor_down)
-        vim.keymap.set('n', '<C-k>', require('smart-splits').move_cursor_up)
-        vim.keymap.set('n', '<C-l>', require('smart-splits').move_cursor_right)
-        vim.keymap.set('n', '<C-\\>', require('smart-splits').move_cursor_previous)
-        -- swapping buffers between windows
-        vim.keymap.set('n', '<leader><leader>h', require('smart-splits').swap_buf_left)
-        vim.keymap.set('n', '<leader><leader>j', require('smart-splits').swap_buf_down)
-        vim.keymap.set('n', '<leader><leader>k', require('smart-splits').swap_buf_up)
-        vim.keymap.set('n', '<leader><leader>l', require('smart-splits').swap_buf_right)
-    end
-
+    -- keys is a plain list: lazy creates the mappings for you
+    keys = {
+        -- resize with Alt (matches resize = 'META' in .wezterm.lua)
+        { '<A-h>',             function() require('smart-splits').resize_left() end,       desc = 'Resize left' },
+        { '<A-j>',             function() require('smart-splits').resize_down() end,       desc = 'Resize down' },
+        { '<A-k>',             function() require('smart-splits').resize_up() end,         desc = 'Resize up' },
+        { '<A-l>',             function() require('smart-splits').resize_right() end,      desc = 'Resize right' },
+        -- move with Ctrl (matches move = 'CTRL' in .wezterm.lua)
+        { '<C-h>',             function() require('smart-splits').move_cursor_left() end,  desc = 'Move left' },
+        { '<C-j>',             function() require('smart-splits').move_cursor_down() end,  desc = 'Move down' },
+        { '<C-k>',             function() require('smart-splits').move_cursor_up() end,    desc = 'Move up' },
+        { '<C-l>',             function() require('smart-splits').move_cursor_right() end, desc = 'Move right' },
+        -- swap buffers between windows
+        { '<leader><leader>h', function() require('smart-splits').swap_buf_left() end,     desc = 'Swap left' },
+        { '<leader><leader>j', function() require('smart-splits').swap_buf_down() end,     desc = 'Swap down' },
+        { '<leader><leader>k', function() require('smart-splits').swap_buf_up() end,       desc = 'Swap up' },
+        { '<leader><leader>l', function() require('smart-splits').swap_buf_right() end,    desc = 'Swap right' },
+        -- create splits
+        { '<leader>sv',        '<cmd>vsplit<cr>',                                          desc = 'Vertical split' },
+        { '<leader>sh',        '<cmd>split<cr>',                                           desc = 'Horizontal split' },
+    },
 }
