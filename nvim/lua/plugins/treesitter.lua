@@ -42,11 +42,14 @@ return {
             -- If Neovim can map this filetype to a TS language, start highlighting.
             if not pcall(vim.treesitter.language.get_lang, ft) then return end
             if not pcall(vim.treesitter.start, buf, ft) then return end
-            print("moving on")
+
+            local win = vim.api.nvim_get_current_win()
+
+            -- Enable folds (window-local, so use the window id)
 
             -- Enable folds
-            vim.wo[buf].foldmethod = "expr"
-            vim.wo[buf].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo[win].foldmethod = "expr"
+            vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
             -- Enable indenting
             vim.bo[buf].indentexpr = "v:lua.vim.treesitter.indentexpr()"
