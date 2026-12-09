@@ -1,13 +1,13 @@
 return {
 	{ 'williamboman/mason.nvim', opts = {} },
 	{ 'hrsh7th/cmp-nvim-lsp', opts = {}},
-	{ 'hrsh7th/cmp-nvim-lsp-signature-help'},
 	{ 'L3MON4D3/LuaSnip', opts = {}},
-	{ 'folke/neodev.nvim', opts = {} },
-	{ 'j-hui/fidget.nvim', opts = {} },
+    { 'folke/lazydev.nvim', ft = 'lua', opts = {} },
+	{ 'neovim/nvim-lspconfig' },
+    { 'j-hui/fidget.nvim', opts = {} },
 	{
 		'williamboman/mason-lspconfig.nvim',
-		dependencies = { 'williamboman/mason.nvim', 'folke/neodev.nvim' },
+		dependencies = { 'williamboman/mason.nvim'},
 		opts = function()
 			return {
 				ensure_installed = { 'clangd', 'lua_ls'},
@@ -26,30 +26,6 @@ return {
 			}
 		end
 	},
-    {
-        'https://gitlab.com/schrieveslaach/sonarlint.nvim',
-        dependencies = { 'williamboman/mason.nvim', 'neovim/nvim-lspconfig', 'williamboman/mason-lspconfig.nvim' },
-        opts = function()
-            return {
-                server = {
-                    cmd = {
-                        'sonarlint-language-server',
-                        '-stdio',
-                        '-analyzers',
-                        vim.fn.expand('$MASON/share/sonarlint-analyzers/sonarcfamily.jar'),
-                    },
-                    --settings = {
-                    --    sonarlint = {
-                     --       pathToCompileCommands = './compile_commands.json'
-                      --  }
-                    --}
-                },
-                filetypes = {
-                    'cpp'
-                }
-            }
-        end
-    },
 	{
 		'hrsh7th/nvim-cmp',
 		dependencies = { 'VonHeikemen/lsp-zero.nvim', 'L3MON4D3/LuaSnip' },
@@ -96,7 +72,6 @@ return {
 				sources = {
 					{ name = 'path' },
 					{ name = 'nvim_lsp' },
-					{ name = 'nvim_lsp_signature_help' },
 				},
 				window = {
 					completion = {
