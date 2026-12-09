@@ -14,14 +14,10 @@ For Neovim specific docs, click [here](docs/nvim/README.md)
 
 1. Try running the `install-nvim-ubuntu.sh`. It probably wont work.
 1. Go to [this page](https://github.com/neovim/neovim/releases) and download the tarball you want for neovim.
-1. Run `mkdir -p ~/.config/nvim`
+1. Run `mkdir -p ~/.config`
 1. Sym link the custom nvim config in this repo to the custom dir in `~/.config/nvim`
-`ln -s ~/.devDotFiles/nvimConfig ~/.config/nvim`
+`ln -s ~/.devDotFiles/nvim ~/.config`
 
-### Tmux Setup
-1. Install tmux on your system (package manager, or from source)
-1. Symlink your tmux config `ln -s ~/.devDotFiles/.tmux.conf ~/.tmux.conf`
-1. Download the Tmux plugin manager (tpm) `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`
 
 ### Install OhMyZsh
 1. Install a nerd font from [here](https://www.nerdfonts.com/font-downloads) (I typically choose agave).
@@ -38,7 +34,7 @@ For Neovim specific docs, click [here](docs/nvim/README.md)
 
 ### GitUI
 1. Install GitUi from the cli
-1. Symlink your desired file from within `gitui-config` to `~/.config/gitui/theme`
+1. Symlink your desired file from within `gitui-config` to `~/.config/gitui/theme` (You may have to `mkdir -p ~/.config/gitui`
 
 ``` bash
     ln -s ~/location_of_this_repo/gitui-config/catppuccin-frappe.ron ~/.config/gitui

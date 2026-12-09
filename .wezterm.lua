@@ -30,6 +30,16 @@ for i = 1, 8 do
     })
 end
 
+-- WSL configs
+config.wsl_domains = {
+ {
+     name = 'WSL:FedoraLinux-43',
+     distribution = 'Fedora43',
+     username = "jjellison",
+     default_prog = {"zsh"}
+    },
+}
+
 -- Config for smart-splits.nvim
 local smart_splits = wezterm.plugin.require('https://github.com/mrjones2014/smart-splits.nvim')
 
