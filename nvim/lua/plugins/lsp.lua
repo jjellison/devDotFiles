@@ -1,34 +1,47 @@
 return {
 	{ 'williamboman/mason.nvim', opts = {} },
 	{ 'hrsh7th/cmp-nvim-lsp', opts = {}},
-	{ 'L3MON4D3/LuaSnip', opts = {}},
     { 'folke/lazydev.nvim', ft = 'lua', opts = {} },
-	{ 'neovim/nvim-lspconfig' },
-    { 'j-hui/fidget.nvim', opts = {} },
-	{
-		'williamboman/mason-lspconfig.nvim',
-		dependencies = { 'williamboman/mason.nvim'},
-		opts = function()
-			return {
-				ensure_installed = { 'clangd', 'lua_ls'},
-				handlers = {
-					require('lsp-zero').default_setup,
-					clangd = function()
-						require('lspconfig')['clangd'].setup({
-							cmd = {
-                                vim.fn.expand('$MASON/bin/clangd'),
-                                '--function-arg-placeholders=false',
-                                '--offset-encoding=utf-16',
-                            }
-						})
-					end
-				}
-			}
-		end
-	},
+    { 'j-hui/fidget.nvim',       opts = {} },
+    {
+        'L3MON4D3/LuaSnip',
+        keys = {
+            { '<C-l>', function() require('luasnip').jump(1) end,  mode = { 'i', 's' }, desc = 'Snippet: next stop' },
+            { '<C-j>', function() require('luasnip').jump(-1) end, mode = { 'i', 's' }, desc = 'Snippet: previous stop' },
+        },
+    },
+    {
+      'neovim/nvim-lspconfig',
+      dependencies = { 'hrsh7th/cmp-nvim-lsp' },
+      config = function()
+        -- '*' applies to every server, at the lowest priority in the merge
+        vim.lsp.config('*', {
+          capabilities = require('cmp_nvim_lsp').default_capabilities(),
+        })
+
+        vim.lsp.config('clangd', {
+          cmd = {
+            'clangd',
+            '--offset-encoding=utf-16',
+          },
+        })
+      end,
+    },
+    {
+      'williamboman/mason-lspconfig.nvim',
+      dependencies = { 'williamboman/mason.nvim' },
+      opts = {
+        ensure_installed = { 'clangd', 'lua_ls' },
+      },
+    },
 	{
 		'hrsh7th/nvim-cmp',
-		dependencies = { 'VonHeikemen/lsp-zero.nvim', 'L3MON4D3/LuaSnip' },
+            dependencies = {
+              'L3MON4D3/LuaSnip',
+              'hrsh7th/cmp-nvim-lsp',
+              'hrsh7th/cmp-path',
+              'saadparwaiz1/cmp_luasnip',
+            },
 		opts = function()
 			local cmp = require('cmp')
 			local kind_icons = {
@@ -60,19 +73,20 @@ return {
 			}
 
 			return {
-				completion = { completeopt = 'menu,menuone,noinsert' },
-				mapping = {
-					['<tab>'] = cmp.mapping.confirm(),
-				},
-				snippet = {
+                completion = { completeopt = 'menu,menuone,noinsert' },
+                mapping = cmp.mapping.preset.insert({
+                    ['<C-Space>'] = cmp.mapping.complete(),
+                }),
+                snippet = {
 					expand = function(args)
 						require('luasnip').lsp_expand(args.body)
-					end
-				},
-				sources = {
-					{ name = 'path' },
-					{ name = 'nvim_lsp' },
-				},
+                    end
+                },
+                sources = {
+                    { name = 'nvim_lsp' },
+                    { name = 'luasnip' },
+                    { name = 'path' },
+                },
 				window = {
 					completion = {
 						col_offset = -3,
@@ -95,7 +109,8 @@ return {
 				},
                 experimental = {
                     ghost_text = true
-                }
+                },
+                path = "[Path]"
 			}
 		end
 	}
