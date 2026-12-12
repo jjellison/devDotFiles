@@ -11,21 +11,20 @@ return {
         },
     },
     {
-      'neovim/nvim-lspconfig',
-      dependencies = { 'hrsh7th/cmp-nvim-lsp' },
-      config = function()
-        -- '*' applies to every server, at the lowest priority in the merge
-        vim.lsp.config('*', {
-          capabilities = require('cmp_nvim_lsp').default_capabilities(),
-        })
-
-        vim.lsp.config('clangd', {
-          cmd = {
-            'clangd',
-            '--offset-encoding=utf-16',
-          },
-        })
-      end,
+        'neovim/nvim-lspconfig',
+        dependencies = { 'hrsh7th/cmp-nvim-lsp' },
+        config = function()
+            -- '*' applies to every server, at the lowest priority in the merge
+            vim.lsp.config('*', {
+                capabilities = require('cmp_nvim_lsp').default_capabilities(),
+            })
+            vim.lsp.config('clangd', {
+                cmd = {
+                    'clangd',
+                    '--offset-encoding=utf-16',
+                },
+            })
+        end,
     },
     {
       'williamboman/mason-lspconfig.nvim',
@@ -99,8 +98,9 @@ return {
 						vim_item.kind = " " .. kind_icons[vim_item.kind] .. " "
 						vim_item.menu = ({
 							buffer = "[Buffer]",
-							nvim_lsp = "[LSP]",
-							luasnip = "[LuaSnip]",
+                            nvim_lsp = "[LSP]",
+                            luasnip = "[LuaSnip]",
+                            path = "[Path]",
 							nvim_lua = "[Lua]",
 							latex_symbols = "[LaTeX]",
 						})[entry.source.name]
@@ -110,7 +110,6 @@ return {
                 experimental = {
                     ghost_text = true
                 },
-                path = "[Path]"
 			}
 		end
 	}
